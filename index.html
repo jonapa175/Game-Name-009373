@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meine coole Webseite</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #2b1055, #05010f 70%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#8ab4ff 1px, transparent 1px);
+      background-size: 80px 80px, 140px 140px;
+      animation: moveStars 20s linear infinite;
+      opacity: 0.35;
+    }
+
+    @keyframes moveStars {
+      from { transform: translateY(0); }
+      to { transform: translateY(80px); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(90%, 650px);
+      padding: 50px 35px;
+      text-align: center;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 60px rgba(138, 180, 255, 0.35);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      background: linear-gradient(90deg, #ff8af3, #8ab4ff, #8affd2);
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px rgba(255,255,255,0.2);
+    }
+
+    p {
+      margin: 25px 0;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #e8e8ff;
+    }
+
+    button {
+      padding: 15px 28px;
+      border: none;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #05010f;
+      background: linear-gradient(90deg, #8affd2, #8ab4ff, #ff8af3);
+      box-shadow: 0 0 25px rgba(138, 180, 255, 0.8);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 45px rgba(255, 138, 243, 0.9);
+    }
+
+    .orb {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.6;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+
+    .orb.one {
+      background: #ff8af3;
+      top: 10%;
+      left: 8%;
+    }
+
+    .orb.two {
+      background: #8affd2;
+      bottom: 8%;
+      right: 10%;
+      animation-delay: 2s;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(40px, -30px) scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <main class="card">
+    <h1>Hi, ich bin Nina</h1>
+    <p>
+      Willkommen auf meiner kleinen Space-Webseite.  
+      Gebaut mit HTML, CSS und ein bisschen Magie.
+    </p>
+    <button onclick="changeText()">Klick mich ✨</button>
+  </main>
+
+  <script>
+    const texte = [
+      "Du hast gerade einen geheimen Button entdeckt.",
+      "Diese Webseite läuft direkt über GitHub Pages.",
+      "Klein, aber ziemlich beeindruckend.",
+      "HTML + CSS + JavaScript = Magie ✨"
+    ];
+
+    function changeText() {
+      const p = document.querySelector("p");
+      const random = Math.floor(Math.random() * texte.length);
+      p.textContent = texte[random];
+    }
+  </script>
+</body>
+</html>
